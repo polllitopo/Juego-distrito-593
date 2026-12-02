@@ -1,0 +1,31 @@
+# Compila la app de iOS en una Mac de GitHub y deja el archivo .ipa (sin firmar) para descargar.
+# Úsalo desde la pestaña "Actions" → "App de iOS" → "Run workflow".
+name: App de iOS
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  ipa:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Preparar el juego
+        run: ios/prepare.sh
+      - name: Generar el proyecto de Xcode
+        run: cd ios && xcodegen generate
+      - name: Compilar
+        run: |
+          cd ios
+          xcodebuild -project Distrito593.xcodeproj -target Distrito593 -configuration Release \
+            -sdk iphoneos SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/Distrito593.app Payload/
+          zip -qry Distrito593-sin-firmar.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Distrito593-iOS
+          path: ios/Distrito593-sin-firmar.ipa

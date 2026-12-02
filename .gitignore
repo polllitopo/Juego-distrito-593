@@ -9,3 +9,4 @@ ios/*.ipa
 ios/*.xcodeproj/
 *.keystore
 *.jks
+.netlify

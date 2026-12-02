@@ -1,5 +1,9 @@
 # Distrito 593
 
+<p align="center"><a href="https://polllitopo.github.io/Juego-distrito-593/"><img src="poster/distrito-593-poster.jpg" alt="Póster de Distrito 593" width="480"></a></p>
+
+<p align="center"><b><a href="https://polllitopo.github.io/Juego-distrito-593/">▶ Jugar ahora</a></b> · <a href="poster/distrito-593-poster.png">Descargar póster en alta calidad</a></p>
+
 Juego de mundo abierto en 3D, estilo GTA San Andreas, ambientado en Quito, Ecuador.
 Juegas como **Brayan Pilataxi**, recién salido de la cárcel por un cilindro de gas que no era suyo, y vas subiendo desde el barrio.
 
